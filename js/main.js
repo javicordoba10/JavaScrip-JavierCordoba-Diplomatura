@@ -1,45 +1,93 @@
+// =============================================================================
+// PREENTREGA 2 - CALCULADOR DE PROMEDIO Y ESTADO ACADÉMICO
+// =============================================================================
 
-const CONSUMO_CADA_100_KM = 8;
-const COSTO_PEAJES = 4500;
+alert("¡Bienvenido al Calculador de Promedios!");
 
-alert("¡Bienvenido a la Calculadora de Gastos de Viaje!");
+// 1. SWITCH: Elegir la materia
+const opcionMateria = prompt(
+    "Seleccioná la materia a evaluar:\n" +
+    "1 - JavaScript\n" +
+    "2 - HTML y CSS\n" +
+    "3 - Base de Datos"
+);
 
-const destino = prompt("¿Cual es tu destino?:");
-const distancia = prompt("¿Cuántos kilómetros (km) hay hasta " + destino + "?:");
-const distanciaKm = Number(distancia);
-const precioLitroTexto = prompt("¿Cuanto cuesta el litro de nafta? (Ej: 1150):");
-const precioLitro = Number(precioLitroTexto);
-const pasajeros = prompt("¿Cuántas personas viajan?:");
-const cantidadPasajeros = Number(pasajeros);
+let nombreMateria = "";
 
-// OPERACIONES
+switch (opcionMateria) {
+    case "1":
+        nombreMateria = "JavaScript";
+        break;
+    case "2":
+        nombreMateria = "HTML y CSS";
+        break;
+    case "3":
+        nombreMateria = "Base de Datos";
+        break;
+    default:
+        nombreMateria = "Materia General";
+        break;
+}
 
-const litrosNecesarios = (distanciaKm / 100) * CONSUMO_CADA_100_KM;
-const gastoCombustible = litrosNecesarios * precioLitro;
-const gastoTotalViaje = gastoCombustible + COSTO_PEAJES;
-const costoPorPersona = gastoTotalViaje / cantidadPasajeros;
+// Variables para el bucle (let porque van cambiando)
+let sumaNotas = 0;
+let cantidadNotas = 0;
+let continuar = true;
 
-const mensajeFinal = 
-    "=== RESUMEN DEL VIAJE A " + destino + " ===\n\n" +
-    "📍 Distancia a recorrer: " + distanciaKm + " km\n" +
-    "⛽ Nafta estimada: " + litrosNecesarios.toFixed(1) + " litros\n" +
-    "💵 Costo de combustible: $" + gastoCombustible.toFixed(2) + "\n" +
-    "🛣️ Peajes estimados: $" + COSTO_PEAJES + "\n" +
-    "--------------------------------------------------\n" +
-    "💰 GASTO TOTAL DEL VIAJE: $" + gastoTotalViaje.toFixed(2) + "\n" +
-    "👥 Pasajeros: " + cantidadPasajeros + " personas\n" +
-    "👉 CADA UNO DEBE TRANSFERIR: $" + costoPorPersona.toFixed(2);
+// 2. BUCLE WHILE: Cargar notas hasta que el usuario decida frenar
+while (continuar) {
+    const entrada = prompt(
+        "Materia: " + nombreMateria + "\n" +
+        "Ingresá una nota del 1 al 10 (o escribí 'FIN' para terminar):"
+    );
 
-alert(mensajeFinal);
+    // Si escribe FIN o presiona Cancelar, corta el bucle
+    if (entrada === null || entrada.toUpperCase() === "FIN") {
+        continuar = false;
+    } else {
+        const nota = parseFloat(entrada);
 
-console.log("=== REPORTE TÉCNICO DE VIAJE ===");
-console.log("Destino cargado:", destino);
-console.log("Distancia en kilómetros:", distanciaKm, "km");
-console.log("Precio del litro ingresado: $", precioLitro);
-console.log("Consumo vehicular base:", CONSUMO_CADA_100_KM, "L / 100km");
-console.log("Litros totales calculados:", litrosNecesarios.toFixed(2), "L");
-console.log("Subtotal combustible: $", gastoCombustible.toFixed(2));
-console.log("Peajes fijos sumados: $", COSTO_PEAJES);
-console.log("Gasto total acumulado: $", gastoTotalViaje.toFixed(2));
-console.log("Cantidad de integrantes:", cantidadPasajeros);
-console.log("Monto a pagar por pasajero: $", costoPorPersona.toFixed(2));
+        // Validamos que sea una nota real entre 1 y 10
+        if (nota >= 1 && nota <= 10) {
+            sumaNotas += nota; 
+            cantidadNotas++; 
+            console.log("Nota " + cantidadNotas + " ingresada: " + nota);
+        } else {
+            alert("Por favor, ingresá una nota válida entre 1 y 10.");
+        }
+    }
+}
+
+// 3. Calcular promedio y evaluar estado
+if (cantidadNotas === 0) {
+    alert("No ingresaste ninguna nota.");
+    console.log("No se cargaron datos.");
+} else {
+    const promedio = sumaNotas / cantidadNotas;
+    let estadoAlumno = "";
+
+    // Condicional para decidir el estado final
+    if (promedio >= 7) {
+        estadoAlumno = "¡PROMOCIONADO!";
+    } else if (promedio >= 4) {
+        estadoAlumno = "REGULAR";
+    } else {
+        estadoAlumno = "DESAPROBADO";
+    }
+
+    // 4. SALIDA DE DATOS
+    const mensajeFinal = 
+        "=== RESULTADO FINAL: " + nombreMateria + " ===\n\n" +
+        "Notas cargadas: " + cantidadNotas + "\n" +
+        "Promedio obtenido: " + promedio.toFixed(2) + "\n" +
+        "Condición final: " + estadoAlumno;
+
+    alert(mensajeFinal);
+
+    // Registros en consola
+    console.log("=== REPORTE FINAL ===");
+    console.log("Materia:", nombreMateria);
+    console.log("Total de notas:", cantidadNotas);
+    console.log("Promedio final:", promedio.toFixed(2));
+    console.log("Estado académico:", estadoAlumno);
+}
