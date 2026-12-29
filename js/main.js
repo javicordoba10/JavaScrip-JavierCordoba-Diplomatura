@@ -1,93 +1,122 @@
-// =============================================================================
-// PREENTREGA 2 - CALCULADOR DE PROMEDIO Y ESTADO ACADÉMICO
-// =============================================================================
 
-alert("¡Bienvenido al Calculador de Promedios!");
+// PREENTREGA 3 - FUNCIONES E INTEGRACIÓN DE LÓGICA
 
-// 1. SWITCH: Elegir la materia
-const opcionMateria = prompt(
-    "Seleccioná la materia a evaluar:\n" +
-    "1 - JavaScript\n" +
-    "2 - HTML y CSS\n" +
-    "3 - Base de Datos"
-);
+// 1. FUNCIONES
 
-let nombreMateria = "";
 
-switch (opcionMateria) {
-    case "1":
-        nombreMateria = "JavaScript";
-        break;
-    case "2":
-        nombreMateria = "HTML y CSS";
-        break;
-    case "3":
-        nombreMateria = "Base de Datos";
-        break;
-    default:
-        nombreMateria = "Materia General";
-        break;
+// Recibe un mensaje de bienvenida y devuelve la materia
+function elegirMateria(mensajeBienvenida) {
+    alert(mensajeBienvenida);
+
+    const opcionMateria = prompt(
+        "Seleccioná la materia a evaluar:\n" +
+        "1 - JavaScript\n" +
+        "2 - HTML y CSS\n" +
+        "3 - Base de Datos"
+    );
+
+    let materiaSeleccionada = "";
+
+    switch (opcionMateria) {
+        case "1":
+            materiaSeleccionada = "JavaScript";
+            break;
+        case "2":
+            materiaSeleccionada = "HTML y CSS";
+            break;
+        case "3":
+            materiaSeleccionada = "Base de Datos";
+            break;
+        default:
+            materiaSeleccionada = "Materia General";
+            break;
+    }
+
+    return materiaSeleccionada;
 }
 
-// Variables para el bucle (let porque van cambiando)
+// Verifica que la nota esté entre 1 y 10
+const validarNota = function(nota) {
+    if (!isNaN(nota) && nota >= 1 && nota <= 10) {
+        return true;
+    } else {
+        return false;
+    }
+};
+
+// Calcula el promedio recibiendo suma y cantidad
+const calcularPromedio = (sumaTotal, totalNotas) => sumaTotal / totalNotas;
+
+// Evaluar según el promedio
+function determinarPromedio(promedioFinal) {
+    let estado = "";
+
+    if (promedioFinal >= 7) {
+        estado = "¡PROMOCIONADO!";
+    } else if (promedioFinal >= 4) {
+        estado = "REGULAR";
+    } else {
+        estado = "DESAPROBADO";
+    }
+
+    return estado;
+}
+
+// Mostrar el resumen por alert y console.log
+function mostrarResultado(materia, cantidad, promedio, estado) {
+    const mensajeFinal =
+        "=== PROMEDIO FINAL: " + materia + " ===\n\n" +
+        "Notas cargadas: " + cantidad + "\n" +
+        "Promedio obtenido: " + promedio.toFixed(2) + "\n" +
+        "Condición final: " + estado;
+
+    alert(mensajeFinal);
+
+    console.log("=== REPORTE FINAL ===");
+    console.log("Materia:", materia);
+    console.log("Total de notas:", cantidad);
+    console.log("Promedio final:", promedio.toFixed(2));
+    console.log("Estado académico:", estado);
+}
+
+
+// función de entrada 
+const nombreMateria = elegirMateria("¡Bienvenido a la Calculadora de Promedios (Preentrega 3)!");
+
 let sumaNotas = 0;
 let cantidadNotas = 0;
 let continuar = true;
 
-// 2. BUCLE WHILE: Cargar notas hasta que el usuario decida frenar
+
 while (continuar) {
     const entrada = prompt(
         "Materia: " + nombreMateria + "\n" +
         "Ingresá una nota del 1 al 10 (o escribí 'FIN' para terminar):"
     );
 
-    // Si escribe FIN o presiona Cancelar, corta el bucle
     if (entrada === null || entrada.toUpperCase() === "FIN") {
         continuar = false;
     } else {
-        const nota = parseFloat(entrada);
+        const notaIngresada = parseFloat(entrada);
 
-        // Validamos que sea una nota real entre 1 y 10
-        if (nota >= 1 && nota <= 10) {
-            sumaNotas += nota; 
-            cantidadNotas++; 
-            console.log("Nota " + cantidadNotas + " ingresada: " + nota);
+        
+        if (validarNota(notaIngresada)) {
+            sumaNotas += notaIngresada;
+            cantidadNotas++;
+            console.log("Nota " + cantidadNotas + " ingresada: " + notaIngresada);
         } else {
             alert("Por favor, ingresá una nota válida entre 1 y 10.");
         }
     }
 }
 
-// 3. Calcular promedio y evaluar estado
+
 if (cantidadNotas === 0) {
-    alert("No ingresaste ninguna nota.");
-    console.log("No se cargaron datos.");
+    alert("No ingresaste ninguna nota para evaluar.");
+    console.log("El usuario finalizó sin cargar notas.");
 } else {
-    const promedio = sumaNotas / cantidadNotas;
-    let estadoAlumno = "";
+    const promedioObtenido = calcularPromedio(sumaNotas, cantidadNotas);
+    const estadoAlumno = determinarPromedio(promedioObtenido);
 
-    // Condicional para decidir el estado final
-    if (promedio >= 7) {
-        estadoAlumno = "¡PROMOCIONADO!";
-    } else if (promedio >= 4) {
-        estadoAlumno = "REGULAR";
-    } else {
-        estadoAlumno = "DESAPROBADO";
-    }
-
-    // 4. SALIDA DE DATOS
-    const mensajeFinal = 
-        "=== RESULTADO FINAL: " + nombreMateria + " ===\n\n" +
-        "Notas cargadas: " + cantidadNotas + "\n" +
-        "Promedio obtenido: " + promedio.toFixed(2) + "\n" +
-        "Condición final: " + estadoAlumno;
-
-    alert(mensajeFinal);
-
-    // Registros en consola
-    console.log("=== REPORTE FINAL ===");
-    console.log("Materia:", nombreMateria);
-    console.log("Total de notas:", cantidadNotas);
-    console.log("Promedio final:", promedio.toFixed(2));
-    console.log("Estado académico:", estadoAlumno);
+    mostrarResultado(nombreMateria, cantidadNotas, promedioObtenido, estadoAlumno);
 }
